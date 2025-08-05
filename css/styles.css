@@ -1,0 +1,397 @@
+/* Base body font and background */
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    margin: 20px;
+    background-color: #f4f7f8;
+    color: #2e3a40;
+}
+
+
+/* Header and title fonts */
+header,
+.logo-title,
+.block-title {
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+
+/* Header layout */
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* Logo title styling */
+.logo-title {
+    font-size: 2em;
+    color: #3a7980;
+    letter-spacing: 1px;
+}
+
+
+/* Container margin */
+#timeBlocksContainer {
+    margin-top: 30px;
+}
+
+
+/* 8-block grid: 4 columns, 2 rows */
+.blocks-grid8 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1240px;
+    margin: 32px auto 0 auto;
+    padding: 0 8px;
+    box-sizing: border-box;
+}
+
+
+/* Individual block base styles */
+.block {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border-radius: 12px;
+}
+
+
+/* Expandable, modern card with soft overlay gradient */
+.block-bg {
+    min-height: 210px;
+    /* Cards can grow beyond this */
+    height: auto !important;
+    max-height: none !important;
+    padding: 20px 12px 28px 15px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    border-radius: 14px;
+    position: relative;
+    box-shadow: 0 2px 16px rgba(32, 60, 66, 0.09);
+    overflow: hidden;
+    color: #e9f3f4;
+    transition: transform 0.1s;
+    margin-bottom: 0;
+}
+
+
+.block-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(45, 58, 64, 0.12) 37%, rgba(58, 87, 108, 0.12) 100%);
+    border-radius: 16px;
+    z-index: 0;
+}
+
+
+.block-bg>* {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* On hover, subtle lift */
+.block-bg:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 7px 28px rgba(58, 87, 108, 0.12);
+}
+
+
+/* Block emoji */
+.block-emoji {
+    font-size: 1.35em;
+    margin-bottom: 2px;
+}
+
+
+/* Block title */
+.block-title {
+    font-size: 1.16em;
+    font-weight: bold;
+    color: #e9f3f4;
+    margin-bottom: 12px;
+    text-shadow: 0 1.5px 7px rgba(21, 29, 33, 0.19);
+    letter-spacing: 0.5px;
+}
+
+
+/* Sub-labels for block form fields */
+.block-bg label {
+    margin-bottom: 1.5px;
+    color: #aec9ca;
+    font-size: 0.98em;
+    font-weight: 500;
+    background: none;
+    display: block;
+    width: auto;
+    margin-top: 7px;
+    letter-spacing: 0.03em;
+}
+
+
+/* Compact and modern dropdown styling */
+.block-bg select {
+    font-size: 1em;
+    border-radius: 5px;
+    padding: 5px 7px 5px 7px;
+    background: rgba(241, 246, 246, 0.97);
+    color: #375a5d;
+    font-weight: 500;
+    margin-bottom: 9px;
+    margin-left: 0;
+    border: 1.5px solid #c3d1d1;
+    box-shadow: none;
+    width: 93%;
+    max-width: 100%;
+    outline: none;
+    transition: border 0.18s;
+}
+
+
+.block-bg select:focus {
+    border: 1.5px solid #4a8f8f;
+}
+
+
+/* "mins" label alignment */
+.block-bg .mins-label {
+    font-size: 0.95em;
+    color: #d9e7e8;
+    margin-left: 4px;
+    font-weight: 400;
+}
+
+
+/* Start Timer button - modern, mature, not pink */
+.start-timer-btn {
+    margin-top: 14px;
+    width: 94%;
+    align-self: center;
+    padding: 11px 0;
+    background: linear-gradient(90deg, #2c5d5a, #204c4a 90%);
+    color: #e0f0ef;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    box-shadow: 0 3px 12px rgba(32, 68, 65, 0.3);
+    letter-spacing: 0.07em;
+    transition: background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+.start-timer-btn:hover,
+.start-timer-btn:focus {
+    background: linear-gradient(90deg, #204c4a, #2c5d5a 90%);
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(32, 68, 65, 0.5);
+    outline: none;
+}
+
+
+
+/* For all inline selects and labels */
+.block-bg label,
+.block-bg select {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+
+/* "mins" label for clarity */
+.block-bg label+select+.mins-label {
+    margin-left: 2px;
+}
+
+
+/* General margin for forms */
+label,
+select {
+    margin-right: 10px;
+}
+
+
+/* Timer and form page styles (from your timer-page improvements) */
+.timer-page {
+    width: 100vw;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 45px;
+    text-align: center;
+    background-color: #f6f8f8;
+    color: #2e4244;
+}
+
+
+.timer-heading {
+    font-family: 'Poppins', Arial, sans-serif;
+    color: #456d6e;
+    font-size: 2em;
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+
+/* Timer controls and display */
+.timer-controls {
+    margin-top: 23px;
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+}
+
+
+.timer-btn {
+    font-family: 'Inter', Arial, sans-serif;
+    background: #dde8e8;
+    border: none;
+    color: #2e4244;
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 9px;
+    font-size: 1em;
+    box-shadow: 0 1.5px 7px rgba(51, 85, 86, 0.13);
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+}
+
+
+.timer-btn:hover,
+.timer-btn:focus {
+    background: #6ca9a9;
+    color: #f0fbfb;
+    box-shadow: 0 4px 15px rgba(108, 169, 169, 0.17);
+}
+
+
+/* Timer display */
+#timerDisplay {
+    font-family: 'Inter', Arial, sans-serif;
+    text-align: center;
+    margin: 28px 0 10px 0;
+    font-size: 3.2em;
+    color: #224040;
+    letter-spacing: 2px;
+    background: rgba(227, 238, 237, 0.6);
+    border-radius: 12px;
+    padding: 6px 36px;
+    box-shadow: 0 1.2px 7px rgba(94, 136, 134, 0.07);
+}
+
+
+.quote {
+    margin-top: 26px;
+    font-style: italic;
+    color: #557476;
+    font-size: 1.08em;
+    background: #e6f0f0;
+    border-radius: 8px;
+    padding: 8px 19px;
+    box-shadow: 0 1px 4px rgba(94, 121, 125, 0.07);
+    display: inline-block;
+}
+
+
+/* Responsive block adjustments */
+@media (max-width: 1100px) {
+    .blocks-grid8 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+
+    .block-bg {
+        min-height: 195px;
+    }
+}
+
+
+@media (max-width: 650px) {
+    .blocks-grid8 {
+        grid-template-columns: 1fr;
+        gap: 13px;
+        padding: 0 3vw;
+    }
+
+
+    .block-bg {
+        min-height: 145px;
+    }
+
+
+    .timer-heading {
+        font-size: 1.2em;
+    }
+
+
+    #timerDisplay {
+        font-size: 2em;
+        padding: 8px 15px;
+    }
+
+
+    .timer-btn {
+        padding: 9px 11px;
+        font-size: 0.96em;
+    }
+
+
+    .timer-page {
+        padding-top: 20px;
+    }
+}
+
+
+/* Navigation link styling */
+.nav-link {
+    text-decoration: none;
+    font-size: 1.2em;
+    font-family: 'Poppins', sans-serif;
+    background: #d7ebea;
+    color: #2d5759;
+    border-radius: 6px;
+    padding: 6px 18px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+
+.nav-link:hover {
+    background: #a4ccc9;
+}
+
+
+/* Date input styling */
+input[type="date"] {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 1em;
+    border-radius: 5px;
+    border: 1px solid #b8c5c5;
+    padding: 4px 8px;
+    margin-left: 8px;
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>TimeBlock Planner | Login</title>
+    <link href="https://fonts.googleapis.com/css?family=Inter:400,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background-color: #f4f7f8;
+            margin: 0;
+            padding: 0;
+            color: #2e3a40;
+        }
+
+        .login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding-top: 68px;
+        }
+
+        .login-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 36px;
+        }
+
+        .login-title .emoji {
+            font-size: 2.5em;
+        }
+
+        .login-title h1 {
+            font-family: 'Poppins', Arial, sans-serif;
+            margin: 0;
+            font-size: 2.1em;
+            color: #3a7980;
+            /* Soft teal accent */
+            font-weight: 700;
+        }
+
+        .login-form {
+            background: rgba(238, 247, 249, 0.97);
+            /* Light, translucent pale blue */
+            border-radius: 18px;
+            box-shadow: 0px 6px 32px rgba(44, 82, 87, 0.10);
+            padding: 32px 32px 18px 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 360px;
+            width: 90%;
+        }
+
+        .login-form input[type="text"],
+        .login-form input[type="password"] {
+            width: 100%;
+            padding: 11px 14px;
+            margin-bottom: 18px;
+            border: 1.5px solid #b8cacf;
+            border-radius: 7px;
+            font-size: 1em;
+            font-family: 'Inter', Arial, sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+            background: #f9fbfb;
+            color: #2e3a40;
+        }
+
+        .login-form input[type="text"]:focus,
+        .login-form input[type="password"]:focus {
+            border-color: #3a7980;
+        }
+
+        .login-form button {
+            background: #4a8f8f;
+            color: #f3f6f7;
+            border: none;
+            padding: 10px 34px;
+            border-radius: 8px;
+            font-size: 1.05em;
+            font-family: 'Poppins', Arial, sans-serif;
+            cursor: pointer;
+            font-weight: 500;
+            margin-bottom: 12px;
+            margin-top: 6px;
+            box-shadow: 0 1.5px 7px rgba(74, 143, 143, 0.17);
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        .login-form button:hover {
+            background: #376968;
+            color: #e1f0ef;
+            box-shadow: 0 6px 20px rgba(55, 104, 104, 0.13);
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .signup-link a {
+            color: #39797e;
+            text-decoration: underline;
+            font-weight: 500;
+        }
+
+        @media (max-width: 600px) {
+
+            .login-form input[type="text"],
+            .login-form input[type="password"] {
+                width: 100%;
+            }
+
+            .login-form {
+                padding: 22px 5vw 14px 5vw;
+            }
+
+            .login-title h1 {
+                font-size: 1.6em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-wrapper">
+        <div class="login-title">
+            <span class="emoji">🧠</span>
+            <h1>TimeBlock Planner</h1>
+        </div>
+        <form class="login-form" onsubmit="return mockLogin(event)">
+            <input type="text" placeholder="Username" required autocomplete="username">
+            <input type="password" placeholder="Password" required autocomplete="current-password">
+            <button type="submit">Login</button>
+            <div class="signup-link">
+                New here? <a href="#">Sign Up</a>
+            </div>
+        </form>
+    </div>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Add Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Inter:400,500&display=swap" rel="stylesheet">
+
+    <meta charset="UTF-8">
+    <title>TimeBlock Scheduler</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header class="header-flex">
+        <span class="logo-title">🧠 <strong>TimeBlock Scheduler</strong></span>
+        <div class="header-right">
+            <input type="date" id="selectedDate">
+            <button onclick="window.print()">🖨️ Print</button>
+            <a href="timer.html" class="nav-link">⏲️ Timer</a>
+        </div>
+    </header>
+
+
+    <main id="timeBlocksContainer" class="blocks-grid8"></main>
+    <!-- New Activity Timer Container, initially hidden -->
+    <div id="activityTimerContainer" class="timer-page" style="display:none; margin-top: 45px;">
+        <div class="timer-heading">
+            <span class="timer-emoji">⌛</span> Activity Timer
+        </div>
+        <div style="font-family: 'Inter', Arial, sans-serif; font-size: 1em; margin-bottom: 8px;">
+            Duration: <span id="activityTimerDuration">00</span> minutes
+        </div>
+        <div id="activityTimerDisplay" style="font-family:'Inter', sans-serif; font-size: 3em; margin: 12px 0;">00:00
+        </div>
+        <div class="timer-controls">
+            <button class="timer-btn" id="activityStartBtn">▶ Start</button>
+            <button class="timer-btn" id="activityPauseBtn">⏸ Pause</button>
+            <button class="timer-btn" id="activityResetBtn">🔄 Reset</button>
+        </div>
+        <div class="quote"
+            style="margin-top: 22px; font-style: italic; color: #a360f2; font-size: 1em; background: #f5eefe; border-radius: 12px; padding: 8px 20px; box-shadow: 0 0 18px rgb(232 204 255 / 0.35); display: inline-block;">
+            ✨ “Small steps every day lead to big results.”
+        </div>
+    </div>
+
+    <script src="js/timeblocks.js"></script>
+</body>
+
+</html>
